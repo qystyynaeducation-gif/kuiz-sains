@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧪 DUNIA SAINS - Terokai Keajaiban Ilmu Sains KSSM</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --text-navy: #0f172a;
+      --text-muted: #64748b;
+      
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-light: #e0f2fe;
+      --blue-border: #bae6fd;
+
+      --purple: #9333ea;
+      --purple-light: #f3e8ff;
+      --purple-border: #e9d5ff;
+
+      --mint: #059669;
+      --mint-light: #d1fae5;
+      --mint-border: #a7f3d0;
+
+      --pink: #db2777;
+      --pink-light: #fce7f3;
+      --pink-border: #fbcfe8;
+
+      --yellow: #d97706;
+      --yellow-light: #fef3c7;
+      --yellow-border: #fde68a;
+
+      --border-color: #e2e8f0;
+      --shadow-soft: 0 10px 30px -5px rgba(14, 165, 233, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+      --shadow-hover: 0 18px 36px -6px rgba(14, 165, 233, 0.16), 0 8px 16px rgba(0, 0, 0, 0.04);
+      --shadow-modal: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #f8fafc;
+      background-image: 
+        radial-gradient(at 10% 10%, rgba(224, 242, 254, 0.6) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(252, 231, 243, 0.6) 0px, transparent 50%),
+        radial-gradient(at 50% 95%, rgba(243, 232, 255, 0.6) 0px, transparent 50%);
+      color: var(--text-navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 95px;
+    }
+
+    /* Floating Science Background Decorator */
+    .bg-decorations {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-icon {
+      position: absolute;
+      opacity: 0.18;
+      font-size: 34px;
+      user-select: none;
+      animation: floatGentle 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatGentle {
+      0% { transform: translateY(0px) rotate(0deg) scale(1); }
+      50% { transform: translateY(-15px) rotate(8deg) scale(1.08); }
+      100% { transform: translateY(-25px) rotate(-8deg) scale(1); }
+    }
+
+    /* Header Nav */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 10px 20px;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.03);
+    }
+
+    .header-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo-circle {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+      border: 2px solid #f9a8d4;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(219, 39, 119, 0.15);
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-name {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #0284c7;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .badge-kssm {
+      background: #d1fae5;
+      color: #047857;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #a7f3d0;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #d97706;
+      margin-top: 1px;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+      z-index: 90;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-nav-container {
+      max-width: 550px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 6px;
+    }
+
+    .nav-pill-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #64748b;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex: 1;
+    }
+
+    .nav-pill-btn .nav-icon {
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .nav-pill-btn:hover {
+      color: #0284c7;
+      background: rgba(224, 242, 254, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .nav-pill-btn.active {
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      color: #0369a1;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Right Header Section: Profile & XP */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fce7f3;
+      border: 1px solid #fbcfe8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #be185d;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .user-profile-pill:hover {
+      background: #fbcfe8;
+      transform: translateY(-1px);
+    }
+
+    .user-avatar-mini {
+      width: 24px;
+      height: 24px;
+      background: #f472b6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: white;
+    }
+
+    .xp-level-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ccfbf1;
+      border: 1px solid #99f6e4;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .level-tag {
+      background: #0d9488;
+      color: white;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .xp-text {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #0f766e;
+    }
+
+    .settings-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .settings-btn:hover {
+      background: #bae6fd;
+      transform: rotate(30deg);
+    }
+
+    /* Main Container */
+    .app-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    /* Hero Banner Card (Main Page) */
+    .hero-banner-card {
+      background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 50%, #fdf2f8 100%);
+      border: 2px solid #e9d5ff;
+      border-radius: 32px;
+      padding: 36px 40px;
+      box-shadow: 0 16px 40px -10px rgba(147, 51, 234, 0.1);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .hero-flex-layout {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .hero-avatar-side {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .hero-avatar-glow-ring {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbcfe8 0%, #e9d5ff 100%);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(219, 39, 119, 0.2);
+      animation: pulseAvatar 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseAvatar {
+      0% { transform: scale(1); box-shadow: 0 12px 30px rgba(219, 39, 119, 0.2); }
+      100% { transform: scale(1.04); box-shadow: 0 18px 40px rgba(147, 51, 234, 0.3); }
+    }
+
+    .hero-avatar-inner {
+      width: 100%;
+      height: 100%;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-content-side {
+      flex: 1;
+    }
+
+    .hero-top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: white;
+      border: 1.5px solid #d8b4fe;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #7e22ce;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(147, 51, 234, 0.08);
+    }
+
+    .hero-main-title {
+      font-size: 2.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #0284c7 0%, #a855f7 60%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-sub-heading {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0284c7;
+      margin-bottom: 12px;
+    }
+
+    .hero-description {
+      font-size: 0.98rem;
+      color: #475569;
+      line-height: 1.6;
+      font-weight: 600;
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+
+    .hero-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 2px solid #c084fc;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #7e22ce;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.15);
+    }
+
+    .hero-cta-btn:hover {
+      background: #faf5ff;
+      border-color: #a855f7;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(168, 85, 247, 0.25);
+    }
+
+    /* 3 Action Tiles Grid */
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .tile-card {
+      border-radius: 24px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 150px;
+    }
+
+    .tile-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Tile 1: Blue Mula Bermain */
+    .tile-blue {
+      background: linear-gradient(135deg, #0284c7 0%, #0284c7 100%);
+      color: white;
+      box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.35);
+    }
+
+    .tile-blue:hover {
+      box-shadow: 0 16px 32px -6px rgba(2, 132, 199, 0.5);
+    }
+
+    .tile-yellow {
+      background: white;
+      border: 3px solid #fde047;
+      color: #0f172a;
+      box-shadow: 0 10px 25px -5px rgba(234, 179, 8, 0.15);
+    }
+
+    .tile-yellow:hover {
+      border-color: #eab308;
+      box-shadow: 0 16px 32px -6px rgba(234, 179, 8, 0.25);
+    }
+
+    .tile-mint {
+      background: white;
+      border: 3px solid #86efac;
+      color: #0f172a;
+      box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.15);
+    }
+
+    .tile-mint:hover {
+      border-color: #22c55e;
+      box-shadow: 0 16px 32px -6px rgba(34, 197, 94, 0.25);
+    }
+
+    .tile-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+
+    .tile-sub {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+
+    .tile-corner-icon {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      font-size: 32px;
+      opacity: 0.9;
+    }
+
+    /* Buttons General */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: var(--radius-md);
+      font-size: 1.05rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      letter-spacing: 0.2px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: white;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+      color: white;
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--blue-light);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 2px solid var(--border-color);
+      color: var(--text-navy);
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      animation: slideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Form Selection */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .form-card {
+      background: white;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .form-card.t4:hover {
+      border-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .form-card.t5:hover {
+      border-color: var(--purple);
+      background: var(--purple-light);
+    }
+
+    .form-icon-wrap {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .form-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text-navy);
+    }
+
+    .form-sub {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Chapter List Grid */
+    .chapter-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .chapter-card {
+      background: white;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .chapter-card.unlocked:hover {
+      border-color: var(--blue);
+      background: var(--blue-light);
+      transform: translateY(-2px);
+    }
+
+    .chapter-card.completed {
+      border-color: var(--mint-border);
+      background: var(--mint-light);
+    }
+
+    .chapter-card.locked {
+      opacity: 0.65;
+      cursor: not-allowed;
+      background: #f8fafc;
+    }
+
+    .ch-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .ch-info {
+      flex: 1;
+    }
+
+    .ch-number {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .ch-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-navy);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .ch-status {
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    /* Quiz Screen */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 10px;
+      background: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      width: 33%;
+      transition: width 0.3s ease;
+      border-radius: 999px;
+    }
+
+    .question-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+    }
+
+    .question-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.6;
+      color: var(--text-navy);
+      margin-bottom: 24px;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-navy);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .option-btn:hover {
+      border-color: var(--blue);
+      background: var(--blue-light);
+      transform: translateX(4px);
+    }
+
+    .option-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      color: var(--blue);
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 32px 24px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: var(--shadow-modal);
+      text-align: center;
+      position: relative;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-icon-wrap {
+      width: 80px;
+      height: 80px;
+      border-radius: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      margin-bottom: 16px;
+      background: var(--blue-light);
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: var(--text-navy);
+    }
+
+    .modal-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .explanation-box {
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: left;
+      margin-bottom: 24px;
+      border-left: 5px solid var(--blue);
+    }
+
+    .explanation-title {
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--blue);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .explanation-text {
+      font-size: 0.92rem;
+      color: var(--text-navy);
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    /* Badges Screen */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .badge-card {
+      background: white;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.2s;
+    }
+
+    .badge-card.unlocked {
+      border-color: var(--purple-border);
+      background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+    }
+
+    .badge-icon-box {
+      font-size: 34px;
+      width: 58px;
+      height: 58px;
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .badge-card.unlocked .badge-icon-box {
+      background: var(--purple-light);
+    }
+
+    .badge-details {
+      flex: 1;
+    }
+
+    .badge-name {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--text-navy);
+    }
+
+    .badge-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .badge-status-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .tag-locked {
+      background: #e2e8f0;
+      color: var(--text-muted);
+    }
+
+    .tag-unlocked {
+      background: var(--purple);
+      color: white;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-val {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--blue);
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-flex-layout {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-main-title {
+        font-size: 2.2rem;
+        justify-content: center;
+      }
+      .hero-description {
+        margin: 0 auto 20px;
+      }
+      .tiles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .header-content {
+        padding: 0;
+      }
+      .hero-banner-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Decorative Science Icons -->
+  <div class="bg-decorations">
+    <span class="bg-icon" style="top: 8%; left: 4%;">🧪</span>
+    <span class="bg-icon" style="top: 14%; right: 6%;">🔬</span>
+    <span class="bg-icon" style="top: 35%; left: 3%;">🧬</span>
+    <span class="bg-icon" style="top: 40%; right: 4%;">⚛️</span>
+    <span class="bg-icon" style="top: 60%; left: 5%;">🧠</span>
+    <span class="bg-icon" style="top: 65%; right: 8%;">🦠</span>
+    <span class="bg-icon" style="top: 85%; left: 4%;">🚀</span>
+    <span class="bg-icon" style="top: 80%; right: 5%;">🌱</span>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="header-content">
+      <!-- Left: Logo & Brand -->
+      <div class="brand-group" onclick="navigateTo('home')">
+        <div class="brand-logo-circle">🧪</div>
+        <div class="brand-title-wrap">
+          <div class="brand-title-row">
+            <span class="brand-name">DUNIA SAINS</span>
+            <span class="badge-kssm">KSSM</span>
+          </div>
+          <span class="brand-sub">✨ Jelajahi keajaiban sains!</span>
+        </div>
+      </div>
+
+      <!-- Right: User Profile & XP Badge & Settings -->
+      <div class="header-right">
+        <div class="user-profile-pill" onclick="openNameModal()" title="Klik untuk tukar nama">
+          <div class="user-avatar-mini">👩‍🔬</div>
+          <span id="nav-user-name">Saintis Muda</span>
+        </div>
+
+        <div class="xp-level-container">
+          <span class="level-tag" id="nav-user-level">LVL 1</span>
+          <span class="xp-text" id="nav-user-xp">0 XP</span>
+        </div>
+
+        <button class="settings-btn" onclick="navigateTo('settings')" title="Tetapan">
+          ⚙️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="app-container">
+
+    <!-- 1. HOME SECTION (Exact User Screenshot Replica) -->
+    <section id="sec-home" class="section active">
+      <!-- Hero Banner Card -->
+      <div class="hero-banner-card">
+        <div class="hero-flex-layout">
+          <!-- Left Avatar Illustration -->
+          <div class="hero-avatar-side">
+            <div class="hero-avatar-glow-ring">
+              <div class="hero-avatar-inner">
+                <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Cute Scientist Vector -->
+                  <circle cx="60" cy="60" r="50" fill="#fbcfe8"/>
+                  <!-- Lab Coat Body -->
+                  <path d="M30 100 C30 75, 45 70, 60 70 C75 70, 90 75, 90 100 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+                  <!-- Inner Shirt -->
+                  <path d="M50 70 L60 85 L70 70 Z" fill="#38bdf8"/>
+                  <!-- Head -->
+                  <circle cx="60" cy="50" r="26" fill="#fde047"/>
+                  <circle cx="60" cy="50" r="24" fill="#fed7aa"/>
+                  <!-- Hair -->
+                  <path d="M36 46 C36 28, 84 28, 84 46 C84 36, 36 36, 36 46 Z" fill="#475569"/>
+                  <!-- Goggles -->
+                  <rect x="42" y="40" width="36" height="14" rx="7" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
+                  <circle cx="50" cy="47" r="4" fill="#ffffff"/>
+                  <circle cx="70" cy="47" r="4" fill="#ffffff"/>
+                  <!-- Smile -->
+                  <path d="M54 60 Q60 66 66 60" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  <!-- Blushing cheeks -->
+                  <circle cx="45" cy="58" r="3" fill="#f43f5e" opacity="0.6"/>
+                  <circle cx="75" cy="58" r="3" fill="#f43f5e" opacity="0.6"/>
+                  <!-- Test Tube in Hand -->
+                  <rect x="78" y="62" width="8" height="22" rx="4" fill="#67e8f9" stroke="#0284c7" stroke-width="2"/>
+                  <path d="M80 70 L84 70 L84 80 L80 80 Z" fill="#38bdf8"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Content Text -->
+          <div class="hero-content-side">
+            <div class="hero-top-pill">
+              ✨ PERMAINAN INTERAKTIF SAINS KSSM
+            </div>
+
+            <h1 class="hero-main-title">
+              🧪 DUNIA SAINS
+            </h1>
+
+            <div class="hero-sub-heading">
+              ✨ Terokai keajaiban ilmu sains!
+            </div>
+
+            <p class="hero-description">
+              Selamat datang ke makmal pembelajaran sains comel! Terokai bab-bab Tingkatan 4 & 5 secara berperingkat, kumpulkan XP, buka mission baharu, dan capai status Science Champion!
+            </p>
+
+            <button class="hero-cta-btn" onclick="handleStartButton()">
+              <span id="hero-cta-text">👋 Haip, Saintis aleeya! Sedia untuk cabaran?</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Action Tiles Row -->
+      <div class="tiles-grid">
+        <!-- Tile 1: Blue Mula Bermain -->
+        <div class="tile-card tile-blue" onclick="navigateTo('form-select')">
+          <div>
+            <div class="tile-header">
+              🚀 MULA BERMAIN
+            </div>
+            <div class="tile-sub">
+              Selesaikan mission & kumpul XP!
+            </div>
+          </div>
+          <div class="tile-corner-icon">🚀</div>
+        </div>
+
+        <!-- Tile 2: Yellow Pencapaian -->
+        <div class="tile-card tile-yellow" onclick="navigateTo('badges')">
+          <div>
+            <div class="tile-header" style="color: #854d0e;">
+              🏆 PENCAPAIAN
+            </div>
+            <div class="tile-sub" style="color: #a16207;" id="home-badges-count">
+              Koleksi lencana (0)
+            </div>
+          </div>
+          <div class="tile-corner-icon">🏆</div>
+        </div>
+
+        <!-- Tile 3: Green Prestasi -->
+        <div class="tile-card tile-mint" onclick="navigateTo('stats')">
+          <div>
+            <div class="tile-header" style="color: #166534;">
+              📊 PRESTASI
+            </div>
+            <div class="tile-sub" style="color: #15803d;">
+              Analisis markah & ketepatan
+            </div>
+          </div>
+          <div class="tile-corner-icon">📊</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FORM SELECT SECTION -->
+    <section id="sec-form-select" class="section">
+      <div class="card">
+        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 6px;">📚 PILIH TINGKATAN</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 24px; font-weight: 600;">Pilih silibus Sains sekolah menengah anda:</p>
+
+        <div class="form-grid">
+          <div class="form-card t4" onclick="selectForm(4)">
+            <div class="form-icon-wrap">📘</div>
+            <div class="form-title">TINGKATAN 4</div>
+            <div class="form-sub">12 Bab Misi</div>
+          </div>
+          <div class="form-card t5" onclick="selectForm(5)">
+            <div class="form-icon-wrap">📕</div>
+            <div class="form-title">TINGKATAN 5</div>
+            <div class="form-sub">9 Bab Misi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CHAPTERS SECTION -->
+    <section id="sec-chapters" class="section">
+      <div class="card">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+          <div>
+            <h2 id="chapters-form-title" style="font-size: 1.35rem; font-weight: 900;">📘 TINGKATAN 4</h2>
+            <p style="color: var(--text-muted); font-size: 0.88rem; font-weight: 600;">Pilih bab untuk mulakan misi:</p>
+          </div>
+          <button class="btn btn-outline" style="width: auto; padding: 8px 16px; font-size: 0.85rem;" onclick="navigateTo('form-select')">Tukar</button>
+        </div>
+
+        <div class="chapter-list" id="chapter-list-container">
+          <!-- Chapter cards injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MISSION INTRO SECTION -->
+    <section id="sec-mission-intro" class="section">
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 0.9rem; font-weight: 900; color: var(--blue); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">🧪 MISI SAINS</div>
+        <div class="modal-icon-wrap" style="margin: 12px auto;" id="intro-emoji-wrap">
+          <span id="intro-emoji">🧪</span>
+        </div>
+        <h2 id="intro-chapter-num" style="font-size: 1.1rem; color: var(--text-muted); font-weight: 800;">T4 Bab 1</h2>
+        <h1 id="intro-chapter-title" style="font-size: 1.6rem; font-weight: 900; margin-bottom: 16px; color: var(--text-navy);">Keselamatan Makmal</h1>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 28px; font-weight: 600;">Selesaikan 3 soalan untuk melengkapkan misi dan membuka bab seterusnya!</p>
+
+        <button class="btn btn-primary" onclick="startQuizCurrentChapter()">🚀 MULAKAN MISI</button>
+      </div>
+    </section>
+
+    <!-- 5. QUIZ SECTION -->
+    <section id="sec-quiz" class="section">
+      <div class="quiz-header">
+        <span id="quiz-chapter-tag" style="font-weight: 900; color: var(--blue); font-size: 0.95rem;">Bab 1</span>
+        <span id="quiz-question-counter" style="font-weight: 800; color: var(--text-muted); font-size: 0.9rem;">Soalan 1 / 3</span>
+      </div>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="quiz-progress-bar"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-title" id="quiz-question-text">Memuatkan soalan...</div>
+
+        <div class="options-grid" id="quiz-options-container">
+          <!-- Options injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MISSION COMPLETE SECTION -->
+    <section id="sec-mission-complete" class="section">
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 54px; margin-bottom: 8px;">🎉</div>
+        <h1 style="font-size: 1.9rem; font-weight: 900; margin-bottom: 4px;">MISI SELESAI!</h1>
+        <p id="complete-chapter-title" style="color: var(--text-muted); font-weight: 800; margin-bottom: 24px;">T4 Bab 1 - Keselamatan Makmal</p>
+
+        <div class="stats-grid" style="margin-bottom: 28px;">
+          <div class="stat-box">
+            <div class="stat-val" id="complete-xp-gained" style="color: var(--blue);">+300 XP</div>
+            <div class="stat-lbl">XP DIPEROLEH</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="complete-score" style="color: var(--mint);">3 / 3</div>
+            <div class="stat-lbl">JAWAPAN BETUL</div>
+          </div>
+          <div class="stat-box" style="grid-column: span 2;">
+            <div class="stat-val" id="complete-accuracy" style="color: var(--purple);">100%</div>
+            <div class="stat-lbl">KETEPATAN</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <button class="btn btn-primary" onclick="handleNextMissionClick()">🚀 MISI SETERUSNYA</button>
+          <button class="btn btn-outline" onclick="navigateTo('home')">🗺️ KEMBALI KE DUNIA SAINS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BADGES SECTION -->
+    <section id="sec-badges" class="section">
+      <div class="card">
+        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 6px;">🏆 PENCAPAIAN LENCANA</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px; font-weight: 600;">Kumpul semua 9 lencana kebanggaan Saintis:</p>
+
+        <div class="badge-grid" id="badges-container">
+          <!-- Badges injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. STATS SECTION -->
+    <section id="sec-stats" class="section">
+      <div class="card">
+        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 6px;">📊 PRESTASI SAINTIS</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px; font-weight: 600;">Ringkasan rekod pembelajaran anda:</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="stat-player-name" style="font-size: 1.15rem; color: var(--text-navy);">Saintis Muda</div>
+            <div class="stat-lbl">NAMA SAINTIS</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-player-level" style="color: var(--purple);">LVL 1</div>
+            <div class="stat-lbl">TAHAP SEKARANG</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-total-xp" style="color: var(--blue);">0 XP</div>
+            <div class="stat-lbl">JUMLAH XP</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-accuracy" style="color: var(--mint);">0%</div>
+            <div class="stat-lbl">KETEPATAN</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-missions-completed">0 / 21</div>
+            <div class="stat-lbl">MISI SELESAI</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-correct-wrong">0 / 0</div>
+            <div class="stat-lbl">BETUL / SALAH</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SETTINGS SECTION -->
+    <section id="sec-settings" class="section">
+      <div class="card">
+        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 6px;">⚙️ TETAPAN APLIKASI</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 24px; font-weight: 600;">Urus maklumat dan rekod kemajuan anda:</p>
+
+        <button class="btn btn-secondary" style="margin-bottom: 12px;" onclick="openNameModal()">✏️ Tukar Nama Saintis</button>
+        <button class="btn btn-danger" onclick="openResetModal()">🗑️ RESET PROGRESS</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL 1: EXPLANATION POPUP -->
+  <div class="modal-overlay" id="modal-explanation">
+    <div class="modal-box">
+      <div class="modal-icon-wrap" id="exp-modal-icon-wrap">
+        <span id="exp-modal-icon">🎉</span>
+      </div>
+      <h2 class="modal-title" id="exp-modal-title">BETUL!</h2>
+      <div id="exp-modal-xp" style="font-weight: 900; color: var(--blue); font-size: 1.15rem; margin-bottom: 16px;">+100 XP</div>
+
+      <div class="explanation-box">
+        <div class="explanation-title">💡 KENAPA?</div>
+        <div class="explanation-text" id="exp-modal-text">Penerangan di sini...</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="closeExplanationAndNext()">➡️ SOALAN SETERUSNYA</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: NEXT CHAPTER CONFIRMATION -->
+  <div class="modal-overlay" id="modal-next-chapter">
+    <div class="modal-box">
+      <div class="modal-icon-wrap" style="background: var(--purple-light);">
+        <span id="next-ch-icon">🦴</span>
+      </div>
+      <div style="font-size: 0.85rem; font-weight: 900; color: var(--purple); text-transform: uppercase; letter-spacing: 0.5px;">MISI SETERUSNYA</div>
+      <h2 class="modal-title" id="next-ch-num" style="margin-top: 4px;">BAB 2</h2>
+      <p style="font-weight: 800; font-size: 1.15rem; color: var(--text-navy); margin-bottom: 8px;" id="next-ch-title">Bantuan Kecemasan</p>
+      <p class="modal-desc">Bersedia untuk misi seterusnya? ✨</p>
+
+      <button class="btn btn-primary" onclick="startNextMissionFromModal()">🚀 MULAKAN MISI</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: SET NAME -->
+  <div class="modal-overlay" id="modal-name">
+    <div class="modal-box">
+      <div class="modal-icon-wrap">
+        <span>🔬</span>
+      </div>
+      <h2 class="modal-title">Siapa Saintis Kita?</h2>
+      <p class="modal-desc">Masukkan nama atau nama panggilan anda:</p>
+
+      <input type="text" id="input-scientist-name" placeholder="Contoh: aleeya" style="width: 100%; padding: 16px 20px; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-size: 1rem; margin-bottom: 24px; outline: none; font-weight: 700; color: var(--text-navy);" />
+
+      <button class="btn btn-primary" onclick="saveScientistName()">SIMPAN NAMA</button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: BADGE UNLOCKED CELEBRATION -->
+  <div class="modal-overlay" id="modal-badge-unlocked">
+    <div class="modal-box">
+      <div style="font-size: 52px; margin-bottom: 8px;">🎉</div>
+      <h2 class="modal-title" style="color: var(--purple);">LENCANA DIBUKA!</h2>
+      <div style="font-size: 56px; margin: 16px 0;" id="unlocked-badge-icon">🏅</div>
+      <h3 id="unlocked-badge-name" style="font-size: 1.3rem; font-weight: 900; margin-bottom: 6px; color: var(--text-navy);">PENEROKA SAINS</h3>
+      <p class="modal-desc" id="unlocked-badge-desc">Anda telah menyelesaikan 5 misi!</p>
+
+      <button class="btn btn-purple" onclick="closeBadgeModal()">HEBAT! 🚀</button>
+    </div>
+  </div>
+
+  <!-- MODAL 5: RESET CONFIRMATION -->
+  <div class="modal-overlay" id="modal-reset">
+    <div class="modal-box">
+      <div class="modal-icon-wrap" style="background: #fef2f2;">
+        <span>⚠️</span>
+      </div>
+      <h2 class="modal-title">Reset Progress?</h2>
+      <p class="modal-desc">Adakah anda pasti mahu memadam semua progress dan rekod pembelajaran anda?</p>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <button class="btn btn-danger" onclick="confirmResetProgress()">YA, PADAM</button>
+        <button class="btn btn-outline" onclick="closeResetModal()">BATAL</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       DATA BAB & SOALAN (FORM 4 & FORM 5 SAINS KSSM)
+       21 Chapters x 3 Questions = 63 Questions
+       ========================================================================== */
+
+    const CHAPTERS_DATA = {
+      4: [
+        {
+          id: 't4_b1', form: 4, num: 1, title: 'Keselamatan Makmal', emoji: '🧪',
+          questions: [
+            {
+              question: 'Apakah fungsi utama kebuk wap (fume chamber) di dalam makmal Sains?',
+              options: ['Mencuci radas kaca', 'Menjalankan eksperimen yang membebaskan gas beracun/mewap', 'Menyimpan bahan kimia pepejal', 'Mengukur suhu cecair'],
+              answer: 1,
+              explanation: 'Kebuk wap digunakan khas untuk menjalankan eksperimen yang melibatkan bahan mudah mewap, beracun, atau berbau sengit bagi mengelakkan daripada dihirup.'
+            },
+            {
+              question: 'Alat pemadam api jenis manakah yang paling sesuai digunakan untuk memadamkan kebakaran peralatan elektrik?',
+              options: ['Air', 'Buih', 'Karbon Dioksida (CO2)', 'Pasir biasa'],
+              answer: 2,
+              explanation: 'Pemadam api Karbon Dioksida (CO2) dan serbuk kering tidak mengalirkan elektrik, menjadikannya selamat digunakan untuk kebakaran berpunca daripada litar elektrik.'
+            },
+            {
+              question: 'Apakah tindakan pertama yang perlu diambil jika bahan kimia pekat terkena pada mata?',
+              options: ['Menggosok mata dengan kain bersih', 'Membilas mata dengan air yang banyak di pembilas mata', 'Menutup mata dengan pembalut steril', 'Membiarkan mata kering sendiri'],
+              answer: 1,
+              explanation: 'Mata mesti segera dibilas dengan air bersih yang banyak menggunakan eyewash station sekurang-kurangnya 15 minit untuk mencairkan dan membersihkan bahan kimia.'
+            }
+          ]
+        },
+        {
+          id: 't4_b2', form: 4, num: 2, title: 'Bantuan Kecemasan', emoji: '❤️',
+          questions: [
+            {
+              question: 'Apakah definisi bantuan kecemasan CPR (Resusitasi Kardiopulmonari)?',
+              options: ['Suntikan ubat pemulih jantung', 'Gabungan tekanan dada dan hembusan nafas', 'Balutan luka pada bahagian kepala', 'Urutan pada bahagian perut'],
+              answer: 1,
+              explanation: 'CPR ialah bantuan kecemasan yang menggabungkan tekanan dada dan hembusan nafas untuk memulihkan peredaran darah dan pernafasan mangsa.'
+            },
+            {
+              question: 'Bilakah teknik Heimlich Maneuver perlu dilakukan ke atas mangsa?',
+              options: ['Mangsa mengalami patah tulang kaki', 'Mangsa tercekik dan saluran pernafasannya tersekat', 'Mangsa pingsan akibat strok haba', 'Mangsa terkena kejutan elektrik'],
+              answer: 1,
+              explanation: 'Heimlich Maneuver ialah kaedah tekanan pada bahagian perut untuk mengeluarkan objek asing yang menyumbat saluran pernafasan mangsa tercekik.'
+            },
+            {
+              question: 'Di manakah posisi genggaman tangan diletakkan semasa melakukan Heimlich Maneuver?',
+              options: ['Di atas tulang dada (sternum)', 'Di antara pusat dan bawah tulang rusuk mangsa', 'Di bahagian bahu mangsa', 'Di bahagian pinggang belakang'],
+              answer: 1,
+              explanation: 'Genggaman tangan diletakkan sedikit di atas pusat dan di bawah tulang rusuk mangsa untuk menolak diafragma ke atas.'
+            }
+          ]
+        },
+        {
+          id: 't4_b3', form: 4, num: 3, title: 'Parameter Kesihatan', emoji: '🌡️',
+          questions: [
+            {
+              question: 'Apakah julat suhu badan manusia yang normal?',
+              options: ['35.0 °C - 36.0 °C', '36.5 °C - 37.5 °C', '38.0 °C - 39.0 °C', '39.5 °C - 40.0 °C'],
+              answer: 1,
+              explanation: 'Suhu badan manusia yang sihat dan normal berada dalam julat 36.5 °C hingga 37.5 °C.'
+            },
+            {
+              question: 'Apakah nama alat yang digunakan untuk mengukur tekanan darah?',
+              options: ['Termometer klinik', 'Stetoskop', 'Sfigmomanometer', 'Barometer'],
+              answer: 2,
+              explanation: 'Sfigmomanometer ialah alat khas yang digunakan untuk mengukur tekanan darah sistolik dan diastolik.'
+            },
+            {
+              question: 'Apakah formula untuk mengira Indeks Jisim Badan (BMI)?',
+              options: ['Jisim (kg) / Tinggi (m)', 'Jisim (kg) / [Tinggi (m)]²', 'Tinggi (m) / Jisim (kg)', '[Jisim (kg)]² / Tinggi (m)'],
+              answer: 1,
+              explanation: 'BMI dikira dengan membahagikan jisim badan dalam kilogram (kg) dengan kuasa dua tinggi dalam meter (m²).'
+            }
+          ]
+        },
+        {
+          id: 't4_b4', form: 4, num: 4, title: 'Teknologi Hijau', emoji: '🌱',
+          questions: [
+            {
+              question: 'Apakah tonggak utama Teknologi Hijau dalam melestarikan alam sekitar?',
+              options: ['Meningkatkan kebergantungan kepada bahan api fosil', 'Meminimumkan degradasi alam sekitar dan mengurangkan pelepasan karbon', 'Membuang sisa toksik ke dalam sungai', 'Meningkatkan pemotongan pokok hutan'],
+              answer: 1,
+              explanation: 'Teknologi hijau bertujuan memelihara alam sekitar dengan mengurangkan pembebasan gas rumah hijau dan menggalakkan tenaga boleh baharu.'
+            },
+            {
+              question: 'Antara berikut, yang manakah merupakan sumber tenaga boleh baharu?',
+              options: ['Petroleum', 'Gas asli', 'Tenaga Suria', 'Arang batu'],
+              answer: 2,
+              explanation: 'Tenaga Suria (daripada matahari) ialah sumber tenaga bersih dan tidak akan habis digunakan.'
+            },
+            {
+              question: 'Apakah contoh amalan Teknologi Hijau di rumah?',
+              options: ['Membiarkan plag elektrik terpasang tanpa diguna', 'Menggunakan pengangkutan awam atau amalan berkongsi kereta', 'Membakar sampah di kawasan terbuka', 'Membuka pendingin hawa pada suhu 16°C sepanjang hari'],
+              answer: 1,
+              explanation: 'Berkongsi kereta atau menggunakan pengangkutan awam mengurangkan bilangan kenderaan di jalan raya serta mengurangkan pelepasan karbon.'
+            }
+          ]
+        },
+        {
+          id: 't4_b5', form: 4, num: 5, title: 'Genetik', emoji: '🧬',
+          questions: [
+            {
+              question: 'Di manakah terletaknya kromosom dan gen di dalam sel manusia?',
+              options: ['Di dalam sitoplasma', 'Di dalam nukleus', 'Di dalam membran sel', 'Di dalam vakuol'],
+              answer: 1,
+              explanation: 'Nukleus mengandungi bebenang kromosom yang membawa maklumat genetik (DNA/gen).'
+            },
+            {
+              question: 'Berapakah bilangan kromosom di dalam sel somatik manusia normal?',
+              options: ['23 kromosom', '46 kromosom (23 pasang)', '48 kromosom', '92 kromosom'],
+              answer: 1,
+              explanation: 'Sel somatik manusia normal mempunyai 46 kromosom (23 pasang diploid 2n).'
+            },
+            {
+              question: 'Apakah proses pembahagian sel yang menghasilkan gamet (sperma atau ovum) dengan separuh bilangan kromosom?',
+              options: ['Mitosis', 'Meiosis', 'Mutasi', 'Persenyawaan'],
+              answer: 1,
+              explanation: 'Meiosis ialah pembahagian sel yang menghasilkan sel anak haploid (n) untuk pembentukan gamet.'
+            }
+          ]
+        },
+        {
+          id: 't4_b6', form: 4, num: 6, title: 'Sokongan & Sokongan', emoji: '🦴',
+          questions: [
+            {
+              question: 'Manakah antara berikut merupakan haiwan yang mempunyai rangka luar (eksoskeleton)?',
+              options: ['Kucing', 'Kumbang', 'Ikan paus', 'Cacing tanah'],
+              answer: 1,
+              explanation: 'Kumbang dan serangga mempunyai rangka luar daripada bahan kitin untuk menyokong dan melindungi badan.'
+            },
+            {
+              question: 'Apakah jenis rangka yang terdapat pada haiwan invertebrata lembut seperti cacing tanah?',
+              options: ['Endoskeleton', 'Eksoskeleton', 'Rangka hidrostatik', 'Rangka rawan'],
+              answer: 2,
+              explanation: 'Cacing tanah menggunakan bendalir dalam badan di bawah tekanan sebagai rangka hidrostatik.'
+            },
+            {
+              question: 'Tisu manakah yang menghubungkan tulang dengan tulang pada sendi manusia?',
+              options: ['Tendon', 'Ligamen', 'Otak', 'Rawan'],
+              answer: 1,
+              explanation: 'Ligamen ialah tisu kenyal yang menyambungkan tulang ke tulang pada bahagian sendi.'
+            }
+          ]
+        },
+        {
+          id: 't4_b7', form: 4, num: 7, title: 'Koordinasi Badan', emoji: '🧠',
+          questions: [
+            {
+              question: 'Kelenjar manakah yang dikenali sebagai "kelenjar induk" kerana mengawal kelenjar endokrin lain?',
+              options: ['Kelenjar tiroid', 'Kelenjar pituitari', 'Kelenjar adrenal', 'Pankreas'],
+              answer: 1,
+              explanation: 'Kelenjar pituitari mengrembeskan hormon yang mengawal aktiviti kelenjar-kelenjar endokrin lain.'
+            },
+            {
+              question: 'Hormon manakah yang dirembeskan oleh pankreas untuk menurunkan aras gula dalam darah?',
+              options: ['Adrenalina', 'Tiroksina', 'Insulin', 'Estrogen'],
+              answer: 2,
+              explanation: 'Insulin menukarkan glukosa berlebihan dalam darah menjadi glikogen untuk disimpan dalam hati.'
+            },
+            {
+              question: 'Manakah antara berikut merupakan kesan penyalahgunaan alkohol terhadap sistem saraf?',
+              options: ['Meningkatkan daya ingatan', 'Melambatkan masa tindak balas dan koordinasi badan', 'Mencerdaskan pemikiran', 'Mempercepatkan kadar denyutan jantung secara stabil'],
+              answer: 1,
+              explanation: 'Alkohol berfungsi sebagai depresan yang melambatkan penghantaran impuls saraf.'
+            }
+          ]
+        },
+        {
+          id: 't4_b8', form: 4, num: 8, title: 'Unsur & Bahan', emoji: '⚛️',
+          questions: [
+            {
+              question: 'Unsur Jadual Berkala disusun mengikut tertib peningkatan nombor apakah?',
+              options: ['Nombor nukleon', 'Nombor proton', 'Jisim atom relatif', 'Bilangan neutron'],
+              answer: 1,
+              explanation: 'Jadual Berkala Unsur moden disusun mengikut pertambahan nombor proton (bilangan proton dalam nukleus atom).'
+            },
+            {
+              question: 'Apakah susunan elektron yang stabil bagi gas nadir (duplet/oktet)?',
+              options: ['2.1', '2.8 atau 2', '2.8.3', '2.8.7'],
+              answer: 1,
+              explanation: 'Susunan elektron 2 (duplet bagi Helium) dan 2.8 (oktet) adalah paling stabil dan tidak bertindak balas.'
+            },
+            {
+              question: 'Bahan manakah yang wujud dalam bentuk atom neutral berkumpulan tunggal?',
+              options: ['Gas Oksigen (O2)', 'Logam Kuprum (Cu)', 'Air (H2O)', 'Garam Dapur (NaCl)'],
+              answer: 1,
+              explanation: 'Logam seperti Kuprum wujud sebagai atom-atom tunggal yang terikat dengan ikatan logam.'
+            }
+          ]
+        },
+        {
+          id: 't4_b9', form: 4, num: 9, title: 'Kimia Industri', emoji: '🧪',
+          questions: [
+            {
+              question: 'Apakah aloi yang terhasil daripada campuran Logam Kuprum dan Timah?',
+              options: ['Keluli', 'Gangsa', 'Loyang', 'Duralumin'],
+              answer: 1,
+              explanation: 'Gangsa (Bronze) dihasilkan dengan mencampurkan Kuprum (88%) dan Timah (12%).'
+            },
+            {
+              question: 'Proses industri manakah yang digunakan untuk menghasilkan Asid Sulfurik secara pukal?',
+              options: ['Proses Haber', 'Proses Sentuh', 'Proses Pengaloian', 'Proses Pemvulkanan'],
+              answer: 1,
+              explanation: 'Proses Sentuh (Contact Process) digunakan dalam industri kimia untuk membuat Asid Sulfurik H2SO4.'
+            },
+            {
+              question: 'Getah asli mudah melekit dan lembut. Apakah proses pemanasan getah bersama belerang untuk menjadikannya lebih kenyal dan tahan panas?',
+              options: ['Pemvulkanan', 'Pemuakan', 'Polimerisasi', 'Pengumpalan'],
+              answer: 0,
+              explanation: 'Pemvulkanan menambah rangkai silang atom belerang antara molekul getah asli.'
+            }
+          ]
+        },
+        {
+          id: 't4_b10', form: 4, num: 10, title: 'Kimia Kesihatan', emoji: '💊',
+          questions: [
+            {
+              question: 'Antara berikut, yang manakah merupakan contoh ubat tradisional yang diperolehi daripada tumbuhan?',
+              options: ['Aspirin', 'Halia dan Kunyit', 'Penikilin', 'Parasetamol'],
+              answer: 1,
+              explanation: 'Halia dan kunyit merupakan herba tradisional untuk membuang angin dan merawat keradangan.'
+            },
+            {
+              question: 'Ubat moden jenis manakah yang digunakan khas untuk membunuh atau merencat pertumbuhan bakteria?',
+              options: ['Analgesik', 'Antibiotik', 'Psikotropik', 'Kortikosteroid'],
+              answer: 1,
+              explanation: 'Antibiotik (seperti Penisilin) merawat jangkitan bakteria dan mesti dihabiskan mengikut preskripsi.'
+            },
+            {
+              question: 'Apakah fungsi utama radikal bebas di dalam badan jika tidak dikawal oleh bahan antioksidan?',
+              options: ['Meningkatkan imuniti badan', 'Merosakkan sel dan mempercepatkan penuaan', 'Membantu penghadaman makanan', 'Menguatkan tulang'],
+              answer: 1,
+              explanation: 'Radikal bebas merosakkan sel-sel sihat menerusi pengoksidaan dan memerlukan antioksidan (seperti Vitamin C).'
+            }
+          ]
+        },
+        {
+          id: 't4_b11', form: 4, num: 11, title: 'Daya & Gerakan', emoji: '🚗',
+          questions: [
+            {
+              question: 'Manakah antara berikut merupakan kuantiti vektor (mempunyai magnitud dan arah)?',
+              options: ['Laju', 'Jarak', 'Halaju', 'Masa'],
+              answer: 2,
+              explanation: 'Halaju ialah kadar perubahan sesaran (mempunyai magnitud dan arah gerakan).'
+            },
+            {
+              question: 'Apakah konsep fizik yang menerangkan kecenderungan objek untuk mengekalkan keadaan asalnya (pegun atau bergerak)?',
+              options: ['Inersia', 'Tekanan', 'Graviti', 'Geseran'],
+              answer: 0,
+              explanation: 'Inersia dijelaskan dalam Hukum Gerakan Newton Pertama. Objek berat mempunyai inersia yang lebih besar.'
+            },
+            {
+              question: 'Apakah nilai pecutan graviti bumi (g) standard di permukaan bumi?',
+              options: ['5.0 ms⁻²', '9.81 ms⁻²', '15.2 ms⁻²', '100 ms⁻²'],
+              answer: 1,
+              explanation: 'Pecutan jatuh bebas akibat graviti di Bumi dianggarkan 9.81 ms⁻².'
+            }
+          ]
+        },
+        {
+          id: 't4_b12', form: 4, num: 12, title: 'Tenaga Nuklear', emoji: '☢️',
+          questions: [
+            {
+              question: 'Bahan api nuklear manakah yang paling kerap digunakan dalam stesen janakuasa nuklear?',
+              options: ['Uranium-235', 'Karbon-12', 'Hidrogen-1', 'Plumbum-206'],
+              answer: 0,
+              explanation: 'Uranium-235 menjalani pembelahan nukleus untuk membebaskan tenaga haba yang sangat besar.'
+            },
+            {
+              question: 'Apakah proses penggabungan dua nukleus ringgan untuk membentuk satu nukleus yang lebih berat?',
+              options: ['Pembelahan nukleus', 'Pelakuran nukleus', 'Reputan alfa', 'Pancaran sinar gama'],
+              answer: 1,
+              explanation: 'Pelakuran nukleus (nuclear fusion) berlaku pada suhu sangat tinggi seperti di permukaan matahari.'
+            },
+            {
+              question: 'Komponen apakah dalam reaktor nuklear yang berfungsi memperlahankan neutron yang bergerak pantas?',
+              options: ['Rod kawalan boron', 'Moderator (air/grafit)', 'Dinding konkrit tebal', 'Penyerap sinaran'],
+              answer: 1,
+              explanation: 'Moderator grafit atau air memperlahankan neutron supaya tindak balas berantai nuklear berterusan.'
+            }
+          ]
+        }
+      ],
+      5: [
+        {
+          id: 't5_b1', form: 5, num: 1, title: 'Mikroorganisma', emoji: '🦠',
+          questions: [
+            {
+              question: 'Manakah antara kumpulan mikroorganisma berikut yang paling kecil dan hanya boleh membiak di dalam sel perumah hidup?',
+              options: ['Bakteria', 'Kulat', 'Virus', 'Protozoa'],
+              answer: 2,
+              explanation: 'Virus ialah mikroorganisma paling seni dan merupakan parasit obligat (hanya hidup di dalam sel perumah).'
+            },
+            {
+              question: 'Apakah kaedah pembiakan aseks yang biasa bagi bakteria di bawah keadaan yang sesuai?',
+              options: ['Belahan dedua', 'Pertunasan', 'Pembentukan spora', 'Konjugasi'],
+              answer: 0,
+              explanation: 'Bakteria membahagikan sel induk kepada dua sel anak secara belahan dedua setiap 20 minit.'
+            },
+            {
+              question: 'Faktor manakah yang menggalakkan pertumbuhan pesat mikroorganisma?',
+              options: ['Suhu sangat tinggi (100°C)', 'Keadaan kering tanpa air', 'Keadaan lembap, gelap dan suhu badan (37°C)', 'Sinar ultraungu yang kuat'],
+              answer: 2,
+              explanation: 'Suhu Optimum 37°C, kelembapan mencukupi dan ketiadaan cahaya matahari menggalakkan pembiakan mikroorganisma.'
+            }
+          ]
+        },
+        {
+          id: 't5_b2', form: 5, num: 2, title: 'Nutrisi & Teknologi', emoji: '🥗',
+          questions: [
+            {
+              question: 'Apakah nilai kalori (dalam kJ/g) bagi Lemak berbanding Karbohidrat dan Protein?',
+              options: ['Lemak paling rendah', 'Lemak sama dengan Karbohidrat', 'Lemak mempunyai nilai kalori paling tinggi (37 kJ/g)', 'Lemak tidak membekalkan tenaga'],
+              answer: 2,
+              explanation: 'Lemak membekalkan kira-kira 37 kJ/g tenaga, lebih daripada dua kali ganda berbanding protein/karbohidrat (17 kJ/g).'
+            },
+            {
+              question: 'Kekurangan Makronutrien apakah pada tumbuhan yang menyebabkan daun menjadi kuning (klorosis)?',
+              options: ['Nitrogen', 'Kalsium', 'Kuprum', 'Zink'],
+              answer: 0,
+              explanation: 'Nitrogen diperlukan untuk pembentukan klorofil. Kekurangannya menyebabkan daun tumbuhan kekuningan.'
+            },
+            {
+              question: 'Apakah kaedah pemprosesan makanan yang memanaskan cecair (seperti susu) pada suhu 72°C selama 15 saat kemudian didinginkan dengan cepat?',
+              options: ['Pempasteuran', 'Pengetelan', 'Pengeringan', 'Penyejukbekuan'],
+              answer: 0,
+              explanation: 'Pempasteuran membunuh bakteria patogen tanpa merosakkan rasa dan khasiat semula jadi susu.'
+            }
+          ]
+        },
+        {
+          id: 't5_b3', form: 5, num: 3, title: 'Kelestarian Alam', emoji: '🌏',
+          questions: [
+            {
+              question: 'Apakah maksud Jejak Karbon (Carbon Footprint)?',
+              options: ['Jumlah pokok yang ditanam di kawasan bandar', 'Jumlah gas rumah hijau yang dibebaskan daripada aktiviti manusia', 'Keluasan tapak pelupusan sampah', 'Jarak perjalanan kenderaan elektrik'],
+              answer: 1,
+              explanation: 'Jejak karbon mengukur jumlah pelepasan karbon dioksida ke atmosfera daripada aktiviti harian.'
+            },
+            {
+              question: 'Apakah fenomena pencemaran air yang berlaku apabila air kaya dengan nitrat daripada baja tiruan menyebabkan pertumbuhan pesat alga?',
+              options: ['Eutrofikasi', 'Hujan asid', 'Kesan rumah hijau', 'Penipisan lapisan ozon'],
+              answer: 0,
+              explanation: 'Eutrofikasi menyekat sinar matahari daripada masuk ke dalam air dan mengurangkan oksigen terlarut.'
+            },
+            {
+              question: 'Apakah peranan Teknologi Emisi Efektif (Microorganism EM) dalam rawatan air sisa?',
+              options: ['Menambah racun kimia', 'Mengurai bahan organik tercemar secara semula jadi', 'Memutihkan warna air', 'Menjadikan air masin'],
+              answer: 1,
+              explanation: 'EM mengandungi mikroorganisma berfaedah yang merawat enap cemar dan meneutralkan bau air limbah.'
+            }
+          ]
+        },
+        {
+          id: 't5_b4', form: 5, num: 4, title: 'Kadar Tindak Balas', emoji: '⏱️',
+          questions: [
+            {
+              question: 'Bagaimanakah saiz bahan pepejal mempengaruhi kadar tindak balas kimia?',
+              options: ['Saiz lebih kecil mengurangkan jumlah luas permukaan', 'Saiz lebih kecil meningkatkan jumlah luas permukaan terdedah', 'Saiz bahan tidak memberi sebarang kesan', 'Saiz besar mempercepatkan tindak balas'],
+              answer: 1,
+              explanation: 'Ketulan bahan yang lebih kecil mempunyai Jumlah Luas Permukaan yang lebih besar untuk perlanggaran berlaku.'
+            },
+            {
+              question: 'Apakah fungsi Mangkinst (Catalyst) dalam tindak balas kimia?',
+              options: ['Meningkatkan tenaga pengaktifan', 'Menurunkan tenaga pengaktifan dan mempercepat tindak balas', 'Diubah secara kimia pada akhir tindak balas', 'Meningkatkan suhu cecair'],
+              answer: 1,
+              explanation: 'Mangkin menyediakan laluan alternatif dengan tenaga pengaktifan yang lebih rendah.'
+            },
+            {
+              question: 'Menurut Teori Perlanggaran, apakah dua syarat untuk menghasilkan tindak balas kimia yang berkesan?',
+              options: ['Suhu sejuk dan bahan pekat', 'Tenaga yang mencukupi (>= Tenaga Pengaktifan) dan orientasi perlanggaran yang betul', 'Tekanan rendah dan saiz besar', 'Pencampuran dengan air'],
+              answer: 1,
+              explanation: 'Zarah mesti berlumba dengan tenaga sekurang-kurangnya sama dengan tenaga pengaktifan dan pada orientasi yang tepat.'
+            }
+          ]
+        },
+        {
+          id: 't5_b5', form: 5, num: 5, title: 'Sebatian Karbon', emoji: '🔥',
+          questions: [
+            {
+              question: 'Manakah antara berikut merupakan sebatian hidrokarbon tepu?',
+              options: ['Alkena (mempunyai ikatan ganda dua C=C)', 'Alkana (mempunyai ikatan tunggal C-C sahaja)', 'Alkohol', 'Asid karbosilik'],
+              answer: 1,
+              explanation: 'Alkana ialah hidrokarbon tepu kerana semua ikatan antara atom karbon adalah ikatan kovalen tunggal.'
+            },
+            {
+              question: 'Proses penapaian glukosa menggunakan yis menghasilkan cecair apakah dan gas apakah?',
+              options: ['Etanol dan Karbon Dioksida', 'Metanol dan Oksigen', 'Asid Etanoik dan Hidrogen', 'Etena dan Nitrogen'],
+              answer: 0,
+              explanation: 'Enzim zimas dalam yis menukarkan glukosa kepada etanol (alkohol) dan membebaskan gas CO2.'
+            },
+            {
+              question: 'Apakah komponen utama dalam minyak kelapa sawit yang menjadikannya kaya dengan nutrien?',
+              options: ['Asid lemak dan gliserol (serta Vitamin E)', 'Protein dan kanji', 'Plumbum dan zink', 'Alkohol dan eter'],
+              answer: 0,
+              explanation: 'Minyak sawit mengandungi ester semula jadi daripada asid lemak dan gliserol serta antioksidan Beta-Karotena.'
+            }
+          ]
+        },
+        {
+          id: 't5_b6', form: 5, num: 6, title: 'Elektrokimia', emoji: '🔋',
+          questions: [
+            {
+              question: 'Di terminal manakah proses pengoksidaan (kehilangan elektron) berlaku dalam sel elektrolisis?',
+              options: ['Katod', 'Anod', 'Elektrolit', 'Wayar kuprum'],
+              answer: 1,
+              explanation: 'Anod ialah elektrod di mana ion membebaskan elektron (Pengoksidaan berlaku di Anod).'
+            },
+            {
+              question: 'Apakah elektrolit yang sesuai digunakan untuk penyaduran sudu besi dengan logam perak?',
+              options: ['Larutan Kuprum(II) sulfat', 'Larutan Perak nitrat', 'Air suling', 'Asid hidroklorik pekat'],
+              answer: 1,
+              explanation: 'Penyaduran memerlukan larutan garaman logam penyadur (Perak nitrat untuk mendagangkan Perak).'
+            },
+            {
+              question: 'Dalam Sel Kimia ringkas (Sel Volta), perubahan tenaga apakah yang berlaku?',
+              options: ['Tenaga Elektrik -> Tenaga Kimia', 'Tenaga Kimia -> Tenaga Elektrik', 'Tenaga Haba -> Tenaga Keupayaan', 'Tenaga Bunyi -> Tenaga Nuklear'],
+              answer: 1,
+              explanation: 'Tindak balas kimia spontan antara dua logam berbeza menghasilkan arus elektrik.'
+            }
+          ]
+        },
+        {
+          id: 't5_b7', form: 5, num: 7, title: 'Cahaya & Optik', emoji: '🔍',
+          questions: [
+            {
+              question: 'Kanta cembung bertindak sebagai kanta jenis apa terhadap sinar cahaya selari?',
+              options: ['Kanta pencenbal', 'Kanta penumpu (fokus pada satu titik)', 'Kanta pemantul', 'Kanta penyebar'],
+              answer: 1,
+              explanation: 'Kanta cembung membias dan menumpukan sinar cahaya selari ke titik fokus (F).'
+            },
+            {
+              question: 'Ciri imej yang dibentuk oleh kanta pembesar (magnifying glass) apabila objek diletakkan kurang daripada jarak fokus (u < f) ialah:',
+              options: ['Nyata, terbalik, mengecil', 'Maya, tegak, membesar', 'Nyata, tegak, sama saiz', 'Maya, terbalik, membesar'],
+              answer: 1,
+              explanation: 'Kanta pembesar menghasilkan imej Maya, Tegak dan Membesar (Magnified) bagi objek jarak dekat.'
+            },
+            {
+              question: 'Alat optik manakah yang menggunakan dua kanta cembung untuk melihat objek seni seperti sel bakteria?',
+              options: ['Teleskop', 'Mikroskop cahaya', 'Kamera digital', 'Periskop'],
+              answer: 1,
+              explanation: 'Mikroskop menggunakan Kanta Objek dan Kanta Mata cembung untuk membesarkan imej mikro.'
+            }
+          ]
+        },
+        {
+          id: 't5_b8', form: 5, num: 8, title: 'Daya & Tekanan', emoji: '🌊',
+          questions: [
+            {
+              question: 'Apakah prinsip Fizik yang digunakan dalam sistem hidraulik brek kenderaan?',
+              options: ['Prinsip Archimedes', 'Prinsip Pascal', 'Prinsip Bernoulli', 'Prinsip Hooke'],
+              answer: 1,
+              explanation: 'Prinsip Pascal menyatakan tekanan yang dikenakan ke atas cecair terkurang dipindahkan secara seragam ke semua arah.'
+            },
+            {
+              question: 'Prinsip Bernoulli menyatakan bahawa apabila halaju bendalir (cecair/gas) meningkat, apakah yang berlaku kepada tekanannya?',
+              options: ['Tekanan meningkat', 'Tekanan berkurang', 'Tekanan kekal sama', 'Tekanan menjadi sifar'],
+              answer: 1,
+              explanation: 'Prinsip Bernoulli: Halaju bendalir tinggi menghasilkan kawasan tekanan rendah (seperti daya angkat sayap kapal terbang).'
+            },
+            {
+              question: 'Prinsip Archimedes menyatakan bahawa daya apungan ke atas objek terendam adalah sama dengan apa?',
+              options: ['Jisim objek itu', 'Berat cecair yang disesarkan oleh objek', 'Tekanan atmosfera', 'Isi padu cecair asal'],
+              answer: 1,
+              explanation: 'Prinsip Archimedes: Daya apungan = Berat cecair yang disesarkan oleh objek tersebut.'
+            }
+          ]
+        },
+        {
+          id: 't5_b9', form: 5, num: 9, title: 'Teknologi Angkasa', emoji: '🚀',
+          questions: [
+            {
+              question: 'Apakah jenis orbit satelit yang berada pada ketinggian kira-kira 35,786 km di atas khatulistiwa?',
+              options: ['Orbit Rendah Bumi (LEO)', 'Orbit Sederhana Bumi (MEO)', 'Orbit Geopegun (GEO)', 'Orbit Sfera'],
+              answer: 2,
+              explanation: 'Orbit Geopegun (GEO) berada pada ketinggian 35,786 km dan mengorbit mengikut tempoh putaran bumi (24 jam).'
+            },
+            {
+              question: 'Apakah sistem navigasi berasaskan satelit yang digunakan meluas untuk menentukan lokasi tepat?',
+              options: ['RADAR', 'SONAR', 'GPS (Global Positioning System)', 'LiDAR'],
+              answer: 2,
+              explanation: 'GPS menggunakan perangkaian satelit ruang angkasa untuk memberikan maklumat lokasi dan masa tepat.'
+            },
+            {
+              question: 'Apakah nama agensi angkasa lepas kebangsaan Malaysia?',
+              options: ['NASA', 'ESA', 'MYSA (Agensi Angkasa Malaysia)', 'JAXA'],
+              answer: 2,
+              explanation: 'MYSA (Malaysian Space Agency) ialah agensi kerajaan di bawah MOSTI yang mengurus teknologi angkasa negara.'
+            }
+          ]
+        }
+      ]
+    };
+
+    const BADGES_LIST = [
+      {
+        id: 'b1', name: 'PENEMU SAINS', emoji: '🔬',
+        desc: 'Selesaikan misi pertama anda dan mulakan pengembaraan dalam dunia Sains!',
+        req: 1
+      },
+      {
+        id: 'b2', name: 'PEMULA SAINS', emoji: '🧪',
+        desc: 'Anda telah mula meneroka dan mempelajari dunia Sains!',
+        req: 3
+      },
+      {
+        id: 'b3', name: 'PENEROKA SAINS', emoji: '🔍',
+        desc: 'Teruskan penerokaan anda dan kuasai lebih banyak topik Sains!',
+        req: 5
+      },
+      {
+        id: 'b4', name: 'PEMIKIR SAINS', emoji: '🧠',
+        desc: 'Anda semakin mahir memahami konsep dan menjawab soalan Sains!',
+        req: 10
+      },
+      {
+        id: 'b5', name: 'PENGEMBARA SAINS', emoji: '🚀',
+        desc: 'Anda telah mengembara jauh dalam dunia SCIENCE WORLD!',
+        req: 15
+      },
+      {
+        id: 'b6', name: 'PAKAR SAINS', emoji: '🌟',
+        desc: 'Anda hampir menguasai semua cabaran dalam dunia Sains!',
+        req: 20
+      },
+      {
+        id: 'b7', name: 'PENAMAT TINGKATAN 4', emoji: '📘',
+        desc: 'Tahniah! Anda telah menyelesaikan semua 12 bab Tingkatan 4!',
+        reqForm: 4
+      },
+      {
+        id: 'b8', name: 'PENAMAT TINGKATAN 5', emoji: '📕',
+        desc: 'Tahniah! Anda telah menyelesaikan semua 9 bab Tingkatan 5!',
+        reqForm: 5
+      },
+      {
+        id: 'b9', name: 'JUARA DUNIA SAINS', emoji: '🏆',
+        desc: 'Tahniah! Anda telah menyelesaikan semua 21 misi Tingkatan 4 dan Tingkatan 5!',
+        req: 21
+      }
+    ];
+
+    /* ==========================================================================
+       APP STATE ENGINE & LOCAL STORAGE PERSISTENCE
+       ========================================================================== */
+
+    const STORAGE_KEY = 'science_world_progress_v4';
+
+    let state = {
+      playerName: 'Saintis Muda',
+      xp: 0,
+      totalCorrect: 0,
+      totalWrong: 0,
+      completedChapters: [],
+      unlockedBadges: [],
+      selectedForm: 4,
+      currentChapterId: 't4_b1',
+      currentQuestionIndex: 0,
+      questionXPGranted: false
+    };
+
+    function loadState() {
+      try {
+        // Clear previous version keys if present
+        ['science_world_progress_v1', 'science_world_progress_v2', 'science_world_progress_v3'].forEach(k => {
+          localStorage.removeItem(k);
+        });
+
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.playerName === 'aleeya') {
+            parsed.playerName = 'Saintis Muda';
+          }
+          state = { ...state, ...parsed };
+        }
+        if (state.playerName === 'aleeya' || !state.playerName) {
+          state.playerName = 'Saintis Muda';
+        }
+        saveState();
+      } catch (e) {
+        console.error("Error loading state:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error("Error saving state:", e);
+      }
+    }
+
+    function getLevel(xp) {
+      if (xp >= 2500) return 6;
+      if (xp >= 2000) return 5;
+      if (xp >= 1500) return 4;
+      if (xp >= 1000) return 3;
+      if (xp >= 500) return 2;
+      return 1;
+    }
+
+    function updateHeaderUI() {
+      const name = state.playerName || 'Saintis Muda';
+      document.getElementById('nav-user-name').innerText = name;
+      document.getElementById('nav-user-level').innerText = `LVL ${getLevel(state.xp)}`;
+      document.getElementById('nav-user-xp').innerText = `${state.xp} XP`;
+
+      const heroCtaText = document.getElementById('hero-cta-text');
+      if (heroCtaText) {
+        heroCtaText.innerText = `👋 Haip, Saintis ${name}! Sedia untuk cabaran?`;
+      }
+
+      const homeBadgesCount = document.getElementById('home-badges-count');
+      if (homeBadgesCount) {
+        homeBadgesCount.innerText = `Koleksi lencana (${state.unlockedBadges.length})`;
+      }
+    }
+
+    /* Navigation Controller */
+    function navigateTo(secId) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      
+      const targetSec = document.getElementById(`sec-${secId}`);
+      if (targetSec) {
+        targetSec.classList.add('active');
+      }
+
+      // Sync Navigation Pills Active State
+      document.querySelectorAll('.nav-pill-btn').forEach(btn => btn.classList.remove('active'));
+      const pillMap = {
+        'home': 'pill-btn-home',
+        'form-select': 'pill-btn-form',
+        'chapters': 'pill-btn-form',
+        'badges': 'pill-btn-badges',
+        'stats': 'pill-btn-stats'
+      };
+
+      if (pillMap[secId]) {
+        const btn = document.getElementById(pillMap[secId]);
+        if (btn) btn.classList.add('active');
+      }
+
+      if (secId === 'chapters') renderChaptersList();
+      if (secId === 'badges') renderBadgesList();
+      if (secId === 'stats') renderStats();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleStartButton() {
+      if (!state.playerName) {
+        openNameModal();
+      } else {
+        navigateTo('form-select');
+      }
+    }
+
+    function selectForm(formNum) {
+      state.selectedForm = formNum;
+      saveState();
+      navigateTo('chapters');
+    }
+
+    /* Chapter List */
+    function isChapterUnlocked(formNum, chapterIndex) {
+      if (chapterIndex === 0) return true;
+      const prevChapter = CHAPTERS_DATA[formNum][chapterIndex - 1];
+      return state.completedChapters.includes(prevChapter.id);
+    }
+
+    function renderChaptersList() {
+      const container = document.getElementById('chapter-list-container');
+      const formNum = state.selectedForm || 4;
+      const chapters = CHAPTERS_DATA[formNum];
+
+      document.getElementById('chapters-form-title').innerText = `📘 TINGKATAN ${formNum}`;
+      container.innerHTML = '';
+
+      chapters.forEach((ch, idx) => {
+        const unlocked = isChapterUnlocked(formNum, idx);
+        const completed = state.completedChapters.includes(ch.id);
+
+        let statusClass = 'locked';
+        let statusText = '🔒 Terkunci';
+        let statusColor = 'var(--text-muted)';
+
+        if (completed) {
+          statusClass = 'completed';
+          statusText = '✅ Selesai';
+          statusColor = 'var(--mint)';
+        } else if (unlocked) {
+          statusClass = 'unlocked';
+          statusText = '🚀 Sedia untuk misi';
+          statusColor = 'var(--blue)';
+        }
+
+        const card = document.createElement('div');
+        card.className = `chapter-card ${statusClass}`;
+        if (unlocked) {
+          card.onclick = () => openMissionIntro(ch.id);
+        }
+
+        card.innerHTML = `
+          <div class="ch-icon-box">${ch.emoji}</div>
+          <div class="ch-info">
+            <div class="ch-number">Bab ${ch.num}</div>
+            <div class="ch-title">${ch.title}</div>
+            <div class="ch-status" style="color: ${statusColor};">${statusText}</div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function openMissionIntro(chapterId) {
+      state.currentChapterId = chapterId;
+      saveState();
+
+      const ch = getChapterById(chapterId);
+      if (!ch) return;
+
+      document.getElementById('intro-emoji').innerText = ch.emoji;
+      document.getElementById('intro-chapter-num').innerText = `Tingkatan ${ch.form} Bab ${ch.num}`;
+      document.getElementById('intro-chapter-title').innerText = ch.title;
+
+      navigateTo('mission-intro');
+    }
+
+    function getChapterById(id) {
+      for (const form in CHAPTERS_DATA) {
+        const found = CHAPTERS_DATA[form].find(c => c.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    /* Quiz Engine */
+    let currentSessionAnswers = [];
+
+    function startQuizCurrentChapter() {
+      state.currentQuestionIndex = 0;
+      state.questionXPGranted = false;
+      currentSessionAnswers = [];
+      saveState();
+
+      navigateTo('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const ch = getChapterById(state.currentChapterId);
+      if (!ch) return;
+
+      const qIndex = state.currentQuestionIndex;
+      const q = ch.questions[qIndex];
+
+      document.getElementById('quiz-chapter-tag').innerText = `Bab ${ch.num}: ${ch.title}`;
+      document.getElementById('quiz-question-counter').innerText = `Soalan ${qIndex + 1} / ${ch.questions.length}`;
+
+      const pct = Math.round(((qIndex + 1) / ch.questions.length) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('quiz-question-text').innerText = q.question;
+
+      const optionsContainer = document.getElementById('quiz-options-container');
+      optionsContainer.innerHTML = '';
+
+      const optionLabels = ['A', 'B', 'C', 'D'];
+      q.options.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.onclick = () => handleAnswerSelect(i);
+
+        btn.innerHTML = `
+          <div class="option-badge">${optionLabels[i]}</div>
+          <div>${optText}</div>
+        `;
+
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleAnswerSelect(selectedIdx) {
+      const ch = getChapterById(state.currentChapterId);
+      if (!ch) return;
+
+      const qIndex = state.currentQuestionIndex;
+      const q = ch.questions[qIndex];
+      const isCorrect = (selectedIdx === q.answer);
+
+      currentSessionAnswers.push(isCorrect);
+
+      if (isCorrect) {
+        state.xp += 100;
+        state.totalCorrect += 1;
+        document.getElementById('exp-modal-icon').innerText = '🎉';
+        document.getElementById('exp-modal-icon-wrap').style.background = 'var(--mint-light)';
+        document.getElementById('exp-modal-title').innerText = 'BETUL!';
+        document.getElementById('exp-modal-title').style.color = 'var(--mint)';
+        document.getElementById('exp-modal-xp').innerText = '+100 XP';
+      } else {
+        state.totalWrong += 1;
+        document.getElementById('exp-modal-icon').innerText = '❌';
+        document.getElementById('exp-modal-icon-wrap').style.background = '#fef2f2';
+        document.getElementById('exp-modal-title').innerText = 'SALAH!';
+        document.getElementById('exp-modal-title').style.color = '#ef4444';
+        document.getElementById('exp-modal-xp').innerText = '+0 XP';
+      }
+
+      saveState();
+      updateHeaderUI();
+
+      document.getElementById('exp-modal-text').innerText = q.explanation;
+      document.getElementById('modal-explanation').classList.add('active');
+    }
+
+    function closeExplanationAndNext() {
+      document.getElementById('modal-explanation').classList.remove('active');
+
+      const ch = getChapterById(state.currentChapterId);
+      if (state.currentQuestionIndex < ch.questions.length - 1) {
+        state.currentQuestionIndex += 1;
+        saveState();
+        renderQuestion();
+      } else {
+        finishMission();
+      }
+    }
+
+    function finishMission() {
+      const ch = getChapterById(state.currentChapterId);
+      if (!ch) return;
+
+      if (!state.completedChapters.includes(ch.id)) {
+        state.completedChapters.push(ch.id);
+      }
+
+      const correctCount = currentSessionAnswers.filter(Boolean).length;
+      let missionXP = correctCount * 100;
+
+      if (correctCount === 3) {
+        missionXP += 100;
+        state.xp += 100;
+      }
+
+      saveState();
+      updateHeaderUI();
+      checkBadgesUnlock();
+
+      const accuracy = Math.round((correctCount / ch.questions.length) * 100);
+
+      document.getElementById('complete-chapter-title').innerText = `Tingkatan ${ch.form} Bab ${ch.num} - ${ch.title}`;
+      document.getElementById('complete-xp-gained').innerText = `+${missionXP} XP`;
+      document.getElementById('complete-score').innerText = `${correctCount} / ${ch.questions.length}`;
+      document.getElementById('complete-accuracy').innerText = `${accuracy}%`;
+
+      navigateTo('mission-complete');
+    }
+
+    function getNextChapter(currentId) {
+      const currentCh = getChapterById(currentId);
+      if (!currentCh) return null;
+
+      const formChapters = CHAPTERS_DATA[currentCh.form];
+      const currentIndex = formChapters.findIndex(c => c.id === currentId);
+
+      if (currentIndex < formChapters.length - 1) {
+        return formChapters[currentIndex + 1];
+      }
+      return null;
+    }
+
+    function handleNextMissionClick() {
+      const nextCh = getNextChapter(state.currentChapterId);
+
+      if (nextCh) {
+        document.getElementById('next-ch-icon').innerText = nextCh.emoji;
+        document.getElementById('next-ch-num').innerText = `BAB ${nextCh.num}`;
+        document.getElementById('next-ch-title').innerText = nextCh.title;
+
+        document.getElementById('modal-next-chapter').classList.add('active');
+      } else {
+        const currentCh = getChapterById(state.currentChapterId);
+        alert(`🎉 Tahniah! Anda telah menyelesaikan semua bab Tingkatan ${currentCh.form}!`);
+        navigateTo('form-select');
+      }
+    }
+
+    function startNextMissionFromModal() {
+      document.getElementById('modal-next-chapter').classList.remove('active');
+
+      const nextCh = getNextChapter(state.currentChapterId);
+      if (nextCh) {
+        state.currentChapterId = nextCh.id;
+        state.currentQuestionIndex = 0;
+        state.questionXPGranted = false;
+        currentSessionAnswers = [];
+        saveState();
+
+        navigateTo('quiz');
+        renderQuestion();
+      }
+    }
+
+    /* Badges */
+    let newlyUnlockedBadgeQueue = [];
+
+    function checkBadgesUnlock() {
+      const totalMissionsDone = state.completedChapters.length;
+      const t4Completed = CHAPTERS_DATA[4].every(c => state.completedChapters.includes(c.id));
+      const t5Completed = CHAPTERS_DATA[5].every(c => state.completedChapters.includes(c.id));
+
+      BADGES_LIST.forEach(b => {
+        if (!state.unlockedBadges.includes(b.id)) {
+          let unlock = false;
+          if (b.req && totalMissionsDone >= b.req) unlock = true;
+          if (b.reqForm === 4 && t4Completed) unlock = true;
+          if (b.reqForm === 5 && t5Completed) unlock = true;
+
+          if (unlock) {
+            state.unlockedBadges.push(b.id);
+            newlyUnlockedBadgeQueue.push(b);
+          }
+        }
+      });
+
+      saveState();
+
+      if (newlyUnlockedBadgeQueue.length > 0) {
+        showNextBadgePopup();
+      }
+    }
+
+    function showNextBadgePopup() {
+      if (newlyUnlockedBadgeQueue.length === 0) return;
+
+      const badge = newlyUnlockedBadgeQueue.shift();
+      document.getElementById('unlocked-badge-icon').innerText = badge.emoji;
+      document.getElementById('unlocked-badge-name').innerText = badge.name;
+      document.getElementById('unlocked-badge-desc').innerText = badge.desc;
+
+      document.getElementById('modal-badge-unlocked').classList.add('active');
+    }
+
+    function closeBadgeModal() {
+      document.getElementById('modal-badge-unlocked').classList.remove('active');
+      if (newlyUnlockedBadgeQueue.length > 0) {
+        setTimeout(showNextBadgePopup, 300);
+      }
+    }
+
+    function renderBadgesList() {
+      const container = document.getElementById('badges-container');
+      container.innerHTML = '';
+
+      BADGES_LIST.forEach(b => {
+        const isUnlocked = state.unlockedBadges.includes(b.id);
+
+        const card = document.createElement('div');
+        card.className = `badge-card ${isUnlocked ? 'unlocked' : ''}`;
+
+        let progressText = '';
+        if (b.req) {
+          const count = Math.min(state.completedChapters.length, b.req);
+          progressText = `${count} / ${b.req} misi`;
+        } else if (b.reqForm === 4) {
+          const t4Done = CHAPTERS_DATA[4].filter(c => state.completedChapters.includes(c.id)).length;
+          progressText = `${t4Done} / 12 bab`;
+        } else if (b.reqForm === 5) {
+          const t5Done = CHAPTERS_DATA[5].filter(c => state.completedChapters.includes(c.id)).length;
+          progressText = `${t5Done} / 9 bab`;
+        }
+
+        card.innerHTML = `
+          <div class="badge-icon-box">${b.emoji}</div>
+          <div class="badge-details">
+            <div class="badge-name">${b.name}</div>
+            <div class="badge-desc">${b.desc}</div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">${progressText}</span>
+              <span class="badge-status-tag ${isUnlocked ? 'tag-unlocked' : 'tag-locked'}">
+                ${isUnlocked ? '🏅 DIBUKA ✓' : '🔒 TERKUNCI'}
+              </span>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    /* Stats & Profile */
+    function renderStats() {
+      document.getElementById('stat-player-name').innerText = state.playerName || 'Saintis Muda';
+      document.getElementById('stat-player-level').innerText = `LVL ${getLevel(state.xp)}`;
+      document.getElementById('stat-total-xp').innerText = `${state.xp.toLocaleString()} XP`;
+
+      const totalAttempted = state.totalCorrect + state.totalWrong;
+      const acc = totalAttempted > 0 ? Math.round((state.totalCorrect / totalAttempted) * 100) : 0;
+      document.getElementById('stat-accuracy').innerText = `${acc}%`;
+
+      document.getElementById('stat-missions-completed').innerText = `${state.completedChapters.length} / 21`;
+      document.getElementById('stat-correct-wrong').innerText = `${state.totalCorrect} / ${state.totalWrong}`;
+    }
+
+    /* Name Modal & Reset Modal */
+    function openNameModal() {
+      const input = document.getElementById('input-scientist-name');
+      input.value = state.playerName || 'Saintis Muda';
+      document.getElementById('modal-name').classList.add('active');
+    }
+
+    function saveScientistName() {
+      const input = document.getElementById('input-scientist-name');
+      const val = input.value.trim();
+      if (val) {
+        state.playerName = val;
+        saveState();
+        updateHeaderUI();
+        document.getElementById('modal-name').classList.remove('active');
+      }
+    }
+
+    function openResetModal() {
+      document.getElementById('modal-reset').classList.add('active');
+    }
+
+    function closeResetModal() {
+      document.getElementById('modal-reset').classList.remove('active');
+    }
+
+    function confirmResetProgress() {
+      try {
+        localStorage.clear();
+      } catch (e) {}
+      state = {
+        playerName: 'Saintis Muda',
+        xp: 0,
+        totalCorrect: 0,
+        totalWrong: 0,
+        completedChapters: [],
+        unlockedBadges: [],
+        selectedForm: 4,
+        currentChapterId: 't4_b1',
+        currentQuestionIndex: 0,
+        questionXPGranted: false
+      };
+      saveState();
+      updateHeaderUI();
+      closeResetModal();
+      navigateTo('home');
+    }
+
+    /* Initialization */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateHeaderUI();
+      checkBadgesUnlock();
+    });
+  </script>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav-bar">
+    <div class="bottom-nav-container">
+      <button class="nav-pill-btn active" id="pill-btn-home" onclick="navigateTo('home')">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-pill-btn" id="pill-btn-form" onclick="navigateTo('form-select')">
+        <span class="nav-icon">🧭</span>
+        <span>Dunia Sains</span>
+      </button>
+      <button class="nav-pill-btn" id="pill-btn-badges" onclick="navigateTo('badges')">
+        <span class="nav-icon">🏆</span>
+        <span>Pencapaian</span>
+      </button>
+      <button class="nav-pill-btn" id="pill-btn-stats" onclick="navigateTo('stats')">
+        <span class="nav-icon">📊</span>
+        <span>Prestasi</span>
+      </button>
+    </div>
+  </nav>
+</body>
+</html>
